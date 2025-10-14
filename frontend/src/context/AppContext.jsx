@@ -7,7 +7,7 @@ export const AppContext = createContext()
 const AppContextProvider = (props) => {
 
     const currencySymbol = '₹'
-    const backendUrl = 'http://127.0.0.1:8000' 
+    const backendUrl = 'https://project-daas-backend.ashu.website' 
 
     const [doctors, setDoctors] = useState([])
     const [token, setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : '')
@@ -62,6 +62,7 @@ const AppContextProvider = (props) => {
         if (token) {
             loadUserProfileData()
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [token])
 
     const value = {
@@ -74,6 +75,7 @@ const AppContextProvider = (props) => {
 
     return (
         <AppContext.Provider value={value}>
+            {/* eslint-disable-next-line react/prop-types */}
             {props.children}
         </AppContext.Provider>
     )
